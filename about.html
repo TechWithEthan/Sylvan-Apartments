@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sylvan Apartments — About (Animated Word Layout)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(120deg, #e6f0ff, #f2f7ff, #eaf3ff);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      padding: 60px 40px;
+      color: #2b2b2b;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Watermark */
+    body::after {
+      content: 'Sylvan Apartments — Mahim';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: 72px;
+      font-weight: 700;
+      color: rgba(0, 51, 102, 0.04);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .word-page {
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      margin: auto;
+      padding: 80px 70px 60px 70px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(219, 228, 255, 0.8);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      animation: fadeIn 1.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #0f62fe, #003366);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      box-shadow: 0 3px 10px rgba(15, 98, 254, 0.3);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #003366;
+    }
+
+    .header-right {
+      font-size: 13px;
+      color: #0051c7;
+      text-align: right;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #003366;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 10px;
+      animation: slideIn 1.8s ease;
+    }
+
+    @keyframes slideIn {
+      from {transform: translateY(-20px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: justify;
+      color: #333;
+      animation: fadeIn 2s ease;
+    }
+
+    .highlight {
+      background-color: #f0f6ff;
+      padding: 12px 16px;
+      border-left: 5px solid #0051c7;
+      border-radius: 6px;
+      margin: 20px 0;
+      font-size: 15px;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    .address {
+      background: #f8fbff;
+      padding: 20px;
+      border-left: 4px solid #0f62fe;
+      border-radius: 6px;
+      margin-top: 30px;
+      animation: fadeInUp 2.2s ease;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-top: 50px;
+      border-top: 1px solid #dbe4ff;
+      padding-top: 10px;
+      animation: fadeIn 2.4s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="word-page">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">S</div>
+        <div class="logo-text">Sylvan Apartments</div>
+      </div>
+      <div class="header-right">
+        441-A, Pitamber Lane<br>
+        Mahim, Mumbai 400016
+      </div>
+    </div>
+
+    <h1>About Us — Sylvan Apartments, Mahim</h1>
+
+    <p>Welcome to <strong>Sylvan Apartments</strong>, an elegant residential community located in the heart of <strong>Mahim, Mumbai</strong>. Designed to offer a lifestyle of comfort, convenience, and connection, Sylvan Apartments stands as a timeless address for modern urban living.</p>
+
+    <p>Ideally situated at <strong>441-A, Pitamber Lane, Bethany Co-Operative Housing Society, New Dinkar Co-Operative Housing Society</strong>, our community enjoys a truly prime location. The <strong>local train station</strong> is just a few minutes’ walk away, providing effortless city access, while <strong>St. Xavier’s Institute of Engineering</strong> is only 4–5 minutes away, making it an ideal home for families with college-going students. The <strong>local market</strong>, daily conveniences, and neighbourhood cafés are all within easy walking distance — everything you need, right where you live.</p>
+
+    <div class="highlight">
+      <strong>At Sylvan Apartments, we are more than just a building — we are a close-knit community.</strong> Our residents take pride in maintaining a clean, safe, and friendly environment, where neighbours know each other by name and every generation feels at home.
+    </div>
+
+    <p>Blending <strong>modern design</strong> with <strong>Mumbai’s timeless charm</strong>, Sylvan Apartments reflects the spirit of peaceful, connected living in one of the city’s most sought-after neighbourhoods. Whether you’re beginning a new chapter or continuing a legacy, Sylvan Apartments is where your story finds a place to grow.</p>
+
+    <div class="address">
+      <strong>Address:</strong><br>
+      441-A, Pitamber Ln,<br>
+      Bethany Co-Operative Housing Society,<br>
+      New Dinkar Co-Operative Housing Society,<br>
+      Mahim, Mumbai, Maharashtra 400016
+    </div>
+
+    <div class="footer">
+      © Sylvan Apartments — Mahim | Designed for timeless living
+    </div>
+  </div>
+</body>
+</html>

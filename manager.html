@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🌿 Sylvan Apartments Mahim — Community Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* 🌿 ECO-FRIENDLY THEME — UPGRADED 2025 EDITION */
+:root {
+  --brand: #2e7d32;
+  --brand-alt: #81c784;
+  --accent: #a5d6a7;
+  --text-dark: #1b1b1b;
+  --text-muted: #5f705f;
+  --radius: 1.2rem;
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+  --bg-light: #f3f8f3;
+  --card-bg: rgba(255,255,255,0.85);
+  --blur: 12px;
+  --transition: all 0.4s ease;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-light: #0b130b;
+    --card-bg: rgba(25,40,25,0.8);
+    --text-dark: #e8f5e9;
+    --text-muted: #b8c8b8;
+    --shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+}
+
+/* 🌱 BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-light)
+    url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80')
+    center/cover fixed no-repeat;
+  color: var(--text-dark);
+  transition: background 0.5s ease, color 0.5s ease;
+  scroll-behavior: smooth;
+  background-blend-mode: lighten;
+  line-height: 1.6;
+}
+
+/* 🌿 NAVBAR */
+.navbar {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: var(--transition);
+}
+.navbar.scrolled {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transform: translateY(0);
+}
+.navbar-brand {
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+.navbar-brand:hover {
+  color: var(--brand-alt);
+}
+
+/* 🌄 HERO SECTION */
+.hero {
+  position: relative;
+  color: #fff;
+  padding: 8rem 0 6rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--brand) 20%, var(--brand-alt) 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+.hero .container { position: relative; z-index: 1; }
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-shadow: 0 6px 25px rgba(0,0,0,0.4);
+  animation: fadeInUp 1s ease forwards;
+}
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  animation: fadeInUp 1.4s ease forwards;
+}
+
+/* 🍃 CARDS */
+.card {
+  background: var(--card-bg);
+  border: none;
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 45px rgba(46,125,50,0.25);
+}
+.card img {
+  transition: transform 0.6s ease;
+}
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* 🌼 BUTTONS */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-alt));
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  box-shadow: 0 0 15px rgba(46,125,50,0.6);
+  transform: translateY(-1px) scale(1.02);
+}
+.btn-outline-primary {
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.btn-outline-primary:hover {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand-alt);
+}
+
+/* 🌎 FOOTER */
+footer {
+  background: #e8f5e9;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  backdrop-filter: blur(6px);
+}
+
+/* ✨ ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🪴 UTILITIES */
+::selection {
+  background: var(--brand-alt);
+  color: #fff;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--brand-alt);
+}
+  </style>
+</head>
+<body>
+
+<!-- 🌱 NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">🌿 Sylvan Apartments</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#community">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🌿 HERO SECTION -->
+<section class="hero">
+  <div class="container">
+    <h1>Welcome to Sylvan Apartments 🌳</h1>
+    <p>Your eco-friendly community in the heart of Mahim.</p>
+    <a href="#community" class="btn btn-primary mt-3">Explore Community</a>
+  </div>
+</section>
+
+<!-- 🍃 ABOUT SECTION -->
+<section id="about" class="py-5 reveal">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">About Our Green Initiative</h2>
+    <p class="text-muted">We are a sustainable residential community committed to green living, renewable energy, and a cleaner Mumbai.</p>
+  </div>
+</section>
+
+<!-- 🌱 COMMUNITY CARDS -->
+<section id="community" class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1499696010181-8f9efb474a93?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Garden">
+          <div class="card-body">
+            <h5 class="card-title">Community Garden</h5>
+            <p class="card-text text-muted">Join our residents in growing fresh herbs, flowers, and vegetables in our shared eco-garden.</p>
+            <a href="#" class="btn btn-outline-primary">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Solar Panels">
+          <div class="card-body">
+            <h5 class="card-title">Solar Power</h5>
+            <p class="card-text text-muted">Our rooftop solar panels power common areas and help reduce our carbon footprint.</p>
+            <a href="#" class="btn btn-outline-primary">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1575311373938-6c59b34a6f2b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Recycling">
+          <div class="card-body">
+            <h5 class="card-title">Recycling Drive</h5>
+            <p class="card-text text-muted">Our waste segregation and recycling initiatives ensure a cleaner, greener community.</p>
+            <a href="#" class="btn btn-outline-primary">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌎 CONTACT -->
+<section id="contact" class="py-5 reveal text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Get in Touch</h2>
+    <p class="text-muted mb-4">Questions or suggestions? We'd love to hear from you.</p>
+    <a href="mailto:info@sylvanmahim.com" class="btn btn-primary">Email Us</a>
+  </div>
+</section>
+
+<!-- 🌿 FOOTER -->
+<footer>
+  <p>© 2025 Sylvan Apartments Mahim | Designed with 🌱 by Ethan</p>
+</footer>
+
+<!-- 🌱 SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// 🌿 ECO THEME JS ENHANCEMENTS
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* 🌱 NAVBAR SCROLL EFFECT */
+  const navbar = document.querySelector(".navbar");
+  const toggleNavbarShadow = () => {
+    if (window.scrollY > 40) navbar.classList.add("scrolled");
+    else navbar.classList.remove("scrolled");
+  };
+  window.addEventListener("scroll", toggleNavbarShadow);
+  toggleNavbarShadow();
+
+  /* 🌾 SCROLL REVEAL ANIMATION */
+  const revealElements = document.querySelectorAll(".reveal, .card");
+  const revealOnScroll = () => {
+    const triggerPoint = window.innerHeight * 0.85;
+    revealElements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < triggerPoint) el.classList.add("visible");
+    });
+  };
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+
+  /* 🌼 SMOOTH SCROLLING */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", e => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute("href"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* 🌙 DARK/LIGHT MODE AUTO SYNC */
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = (isDark) => {
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  };
+  applyTheme(prefersDark.matches);
+  prefersDark.addEventListener("change", (e) => applyTheme(e.matches));
+
+  /* 🍃 PARALLAX HERO EFFECT */
+  const hero = document.querySelector(".hero");
+  window.addEventListener("scroll", () => {
+    const offset = window.scrollY * 0.3;
+    hero.style.backgroundPositionY = `${offset}px`;
+  });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building App — Settings</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body.light-mode {
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+    body.dark-mode {
+      background-color: #212529;
+      color: #f8f9fa;
+    }
+    .sidebar {
+      min-height: 100vh;
+      background-color: #343a40;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    .sidebar a.active {
+      background-color: #495057;
+    }
+    .card-header {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="light-mode">
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+      <h4 class="text-white mb-4">Settings</h4>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a class="nav-link active" href="#"><i class="bi bi-gear-fill me-2"></i>General</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#"><i class="bi bi-people-fill me-2"></i>Users</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#"><i class="bi bi-bell-fill me-2"></i>Notifications</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#"><i class="bi bi-building me-2"></i>Building Info</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#"><i class="bi bi-shield-lock-fill me-2"></i>Security</a>
+        </li>
+      </ul>
+      <hr class="text-light">
+      <button id="toggleTheme" class="btn btn-outline-light w-100 mb-3"><i class="bi bi-moon-fill me-2"></i>Dark Mode</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 pt-4">
+      <!-- Hamburger for mobile -->
+      <button class="btn btn-primary d-md-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+        <i class="bi bi-list"></i> Menu
+      </button>
+
+      <h2 class="mb-4">Settings Dashboard</h2>
+
+      <!-- General Settings Card -->
+      <div class="card mb-3">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#generalSettings">
+          General Settings <i class="bi bi-chevron-down float-end"></i>
+        </div>
+        <div class="collapse show" id="generalSettings">
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="appName" class="form-label">App Name</label>
+                <input type="text" class="form-control" id="appName" placeholder="Enter app name">
+              </div>
+              <div class="mb-3">
+                <label for="timezone" class="form-label">Timezone</label>
+                <select class="form-select" id="timezone">
+                  <option selected>Select timezone</option>
+                  <option value="1">GMT +5:30</option>
+                  <option value="2">GMT +6:00</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Management Card -->
+      <div class="card mb-3">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#userManagement">
+          User Management <i class="bi bi-chevron-down float-end"></i>
+        </div>
+        <div class="collapse" id="userManagement">
+          <div class="card-body">
+            <button class="btn btn-success mb-3"><i class="bi bi-person-plus"></i> Add User</button>
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>John Doe</td>
+                  <td>john@example.com</td>
+                  <td>Admin</td>
+                  <td>
+                    <button class="btn btn-sm btn-warning">Edit</button>
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jane Smith</td>
+                  <td>jane@example.com</td>
+                  <td>Staff</td>
+                  <td>
+                    <button class="btn btn-sm btn-warning">Edit</button>
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Card -->
+      <div class="card mb-3">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#notifications">
+          Notifications <i class="bi bi-chevron-down float-end"></i>
+        </div>
+        <div class="collapse" id="notifications">
+          <div class="card-body">
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+              <label class="form-check-label" for="emailNotifications">Email Notifications</label>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="pushNotifications">
+              <label class="form-check-label" for="pushNotifications">Push Notifications</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Building Info Card -->
+      <div class="card mb-3">
+        <div class="card-header" data-bs-toggle="collapse" data-bs-target="#buildingInfo">
+          Building Information <i class="bi bi-chevron-down float-end"></i>
+        </div>
+        <div class="collapse" id="buildingInfo">
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="buildingName" class="form-label">Building Name</label>
+                <input type="text" class="form-control" id="buildingName" placeholder="Enter building name">
+              </div>
+              <div class="mb-3">
+                <label for="floors" class="form-label">Number of Floors</label>
+                <input type="number" class="form-control" id="floors" placeholder="Enter total floors">
+              </div>
+              <button type="submit" class="btn btn-primary">Update Building Info</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Dark / Light mode toggle
+  const toggleThemeBtn = document.getElementById('toggleTheme');
+  toggleThemeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    document.body.classList.toggle('light-mode');
+    toggleThemeBtn.innerHTML = document.body.classList.contains('dark-mode') 
+      ? '<i class="bi bi-sun-fill me-2"></i>Light Mode' 
+      : '<i class="bi bi-moon-fill me-2"></i>Dark Mode';
+  });
+</script>
+</body>
+</html>

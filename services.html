@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sylvan Apartments — Eco-Friendly Services</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --secondary: #81c784;
+      --accent: #a5d6a7;
+      --bg-light: #f1f8e9;
+      --text-light: #1b5e20;
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --shadow-light: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-light: #0b1f12;
+        --text-light: #d9fdd3;
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --shadow-light: rgba(255, 255, 255, 0.05);
+      }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+    }
+
+    /* Background animation (sunlight shimmer + leaves) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      opacity: 0.9;
+    }
+
+    body::before {
+      background: linear-gradient(135deg, #dcedc8, #a5d6a7, #e8f5e9, #ffffff);
+    }
+
+    body::after {
+      background: url('https://i.imgur.com/ZT2kmiG.png') repeat;
+      opacity: 0.05;
+      animation: floatLeaves 60s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatLeaves {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 1000px; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px var(--shadow-light);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-link {
+      color: var(--text-light);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: var(--text-light);
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      animation: fadeDown 1.2s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .hero .btn {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50px;
+      padding: 12px 30px;
+      transition: all 0.3s;
+    }
+
+    .hero .btn:hover {
+      background: var(--secondary);
+      transform: scale(1.05);
+    }
+
+    /* Service Section */
+    .service-section {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .service-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 60px;
+      animation: fadeDown 1.2s ease-in-out;
+    }
+
+    /* Cards */
+    .service-card {
+      background: var(--glass-bg);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px var(--shadow-light);
+      padding: 40px 30px;
+      transition: all 0.5s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .service-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-card h5 {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 1000;
+    }
+
+    #backToTop:hover {
+      background: var(--secondary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    footer a {
+      color: var(--primary);
+      margin: 0 10px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: var(--secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.4rem; }
+      .service-title { font-size: 2.2rem; }
+      .service-card { padding: 30px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">🌿 Sylvan Apartments</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navmenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Welcome to Sylvan Apartments</h1>
+    <p>Where nature meets modern living — designed for a sustainable and peaceful lifestyle amidst greenery.</p>
+    <a href="#services" class="btn">Explore Our Services</a>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="service-section">
+    <div class="container">
+      <h1 class="service-title">Eco-Friendly Living, Inspired by Nature</h1>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>🌱 Sustainable Maintenance</h5>
+            <p>Regular maintenance using biodegradable cleaning products and eco-friendly waste management systems.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>💧 Rainwater Harvesting</h5>
+            <p>State-of-the-art rainwater harvesting ensures efficient water conservation and self-sustaining living.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>🔆 Solar Power Backup</h5>
+            <p>Harnessing clean solar energy for common areas and essential services to reduce our carbon footprint.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>🌿 Green Landscaping</h5>
+            <p>Lush gardens with native plants and vertical greenery to promote biodiversity and reduce heat.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>🚯 Waste Segregation</h5>
+            <p>Smart disposal units and composting systems for effective recycling and zero-waste living.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <h5>🚶‍♀️ Pedestrian & Cycle-Friendly</h5>
+            <p>Dedicated walking and cycling paths to encourage healthy, pollution-free lifestyles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <p><strong>Sylvan Apartments</strong> — Living in Harmony with Nature 🌎</p>
+      <p>Email: <a href="mailto:info@sylvanapartments.com">info@sylvanapartments.com</a> | Phone: +91 98765 43210</p>
+      <div class="mt-2">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".service-card");
+
+      const revealCards = () => {
+        const trigger = window.innerHeight * 0.85;
+        cards.forEach(card => {
+          const top = card.getBoundingClientRect().top;
+          if (top < trigger) card.classList.add("visible");
+        });
+      };
+
+      window.addEventListener("scroll", revealCards);
+      revealCards();
+
+      // Back to top button
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        backToTop.style.display = window.scrollY > 400 ? "flex" : "none";
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+
+</body>
+</html>

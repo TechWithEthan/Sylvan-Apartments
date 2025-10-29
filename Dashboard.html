@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🌎 Global Eco Manager Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<style>
+:root{
+  --bg:#eef6f8;
+  --card:rgba(255,255,255,0.75);
+  --muted:#64748b;
+  --accent:#0ea5e9;
+  --accent-2:#0284c7;
+  --shadow:0 8px 32px rgba(31,38,135,0.12);
+}
+
+body{
+  font-family:"Inter", system-ui, sans-serif;
+  background:linear-gradient(120deg,#d4fc79,#96e6a1); /* Default (day) */
+  background-size:300% 300%;
+  animation:bgMove 12s ease infinite;
+  color:#0f172a;
+  transition:background .6s,color .4s;
+  overflow-x:hidden;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Night Mode */
+body.night{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#e6eef6;
+  --card:rgba(15,23,42,0.7);
+  --muted:#94a3b8;
+}
+
+.sidebar{
+  width:260px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  border-right:1px solid rgba(255,255,255,0.18);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:20px;
+  box-shadow:var(--shadow);
+  transform:translateX(-40px);
+  opacity:0;
+  transition:transform .6s ease, opacity .6s ease;
+}
+.sidebar.show{transform:none;opacity:1;}
+.sidebar.collapsed{width:78px;align-items:center}
+.sidebar nav a{
+  margin-bottom:10px;
+  font-weight:500;
+  color:inherit;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:8px;
+  transition:background .2s,color .2s;
+}
+.sidebar nav a:hover{
+  background:rgba(14,165,233,0.15);
+  color:var(--accent);
+}
+.card{
+  border-radius:16px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,0.18);
+  opacity:0;
+  transform:translateY(20px) scale(.98);
+  transition:all .6s ease;
+}
+.card.show{opacity:1;transform:none;}
+h2,h5,h6{font-weight:700;}
+.muted{color:var(--muted)}
+.stat-value{font-size:1.9rem;font-weight:700;}
+.stat-sub{font-size:.9rem;color:var(--muted);}
+.btn-eco{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff;border:0;
+  overflow:hidden;position:relative;
+}
+.btn-eco::after{
+  content:"";position:absolute;top:0;left:50%;width:0;height:100%;
+  background:rgba(255,255,255,0.3);transform:translateX(-50%);
+  transition:width .4s;
+}
+.btn-eco:hover::after{width:130%;}
+.btn-eco:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(14,165,233,0.25);}
+.rounded-12{border-radius:12px;}
+footer{text-shadow:0 1px rgba(0,0,0,0.1)}
+.lang-select{border:none;background:transparent;font-weight:600;}
+</style>
+</head>
+
+<body>
+<div class="d-flex min-vh-100">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div>
+      <div class="d-flex align-items-center mb-4">
+        <div id="logo" class="bg-primary text-white fw-bold rounded-circle d-flex align-items-center justify-content-center me-2" style="width:46px;height:46px;">GE</div>
+        <div class="sidebar-text">
+          <h6 class="mb-0">Global Eco</h6>
+          <small class="muted">Smart Dashboard</small>
+        </div>
+      </div>
+      <nav class="nav flex-column">
+        <a href="Dashboard.html">🏠 <span class="sidebar-text">Dashboard</span></a>
+        <a href="Analytics.html">📊 <span class="sidebar-text">Analytics</span></a>
+        <a href="Commuity.html">🌐 <span class="sidebar-text">Community</span></a>
+        <a href="#">📶 <span class="sidebar-text">Networks</span></a>
+        <a href="#">⚙️ <span class="sidebar-text">Settings</span></a>
+      </nav>
+    </div>
+    <div>
+      <select id="languageSelect" class="lang-select w-100 mb-2">
+        <option>English</option>
+        <option>Español</option>
+        <option>Français</option>
+        <option>Deutsch</option>
+        <option>हिन्दी</option>
+      </select>
+      <button id="darkToggle" class="btn btn-outline-secondary w-100 mb-2">🌗 Switch Theme</button>
+      <button id="collapseBtn" class="btn btn-light w-100">≡ Collapse</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-grow-1 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_y6az6glc.json" background="transparent" speed="1" style="width:60px;height:60px;" loop autoplay></lottie-player>
+        <div>
+          <h2>Welcome, Global Manager</h2>
+          <p class="muted mb-0">Unified sustainability overview</p>
+        </div>
+      </div>
+      <button id="announceBtn" class="btn btn-eco" data-bs-toggle="modal" data-bs-target="#announcementModal">+ Announcement</button>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><div class="card" data-delay="100"><h6>Active Users</h6><div class="stat-value" data-target="1820">0</div><div class="stat-sub">+15 this week</div></div></div>
+      <div class="col-md-4"><div class="card" data-delay="200"><h6>Visitors Today</h6><div class="stat-value" data-target="324">0</div><div class="stat-sub">Global regions</div></div></div>
+      <div class="col-md-4"><div class="card" data-delay="300"><h6>Countries Connected</h6><div class="stat-value" data-target="42">0</div><div class="stat-sub">Across all time zones</div></div></div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card mb-3" data-delay="420"><h5>Energy Usage (6 months)</h5><canvas id="energyChart"></canvas></div>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="card" data-delay="480"><h5>Visitor Traffic</h5><canvas id="visitorChart"></canvas></div></div>
+          <div class="col-md-6">
+            <div class="card" data-delay="540">
+              <h5>Quick Actions</h5>
+              <button id="guestPassBtn" class="btn btn-eco w-100 mb-2">Generate Guest Code</button>
+              <button id="resetWifiBtn" class="btn btn-outline-secondary w-100 mb-2">Reset Network</button>
+              <button id="maintenanceBtn" class="btn btn-outline-secondary w-100">Schedule Maintenance</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card mb-3" data-delay="680">
+          <h5>Network</h5>
+          <p class="muted mb-2">Connected: Multi-region servers</p>
+          <div class="bg-light rounded p-2 mb-2">Global SSID</div>
+          <div class="bg-light rounded p-2">Backup Node</div>
+        </div>
+        <div class="card" data-delay="740">
+          <h5>Notifications</h5>
+          <p class="muted mb-0">✅ All systems operational</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center mt-4 muted small">
+      © <span id="year"></span> Global Eco Systems — Built for the World 🌍
+    </footer>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="announcementModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-12">
+      <div class="modal-header"><h5 class="modal-title">Create Announcement</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body"><textarea id="announcementText" class="form-control" rows="4" placeholder="Type your message..."></textarea></div>
+      <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button id="sendAnnouncement" class="btn btn-eco">Send</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function countUp(el, to, duration=1200){
+  const start=0, range=to-start, startTime=performance.now();
+  function tick(now){
+    const elapsed=now-startTime, t=Math.min(1,elapsed/duration);
+    const eased=1-Math.pow(1-t,3);
+    el.textContent=Math.floor(start+eased*range);
+    if(t<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const sidebar=document.getElementById('sidebar');
+  setTimeout(()=> sidebar.classList.add('show'),100);
+  document.querySelectorAll('.card[data-delay]').forEach(c=>{
+    const d=parseInt(c.getAttribute('data-delay')||0);
+    setTimeout(()=> c.classList.add('show'), d);
+  });
+  document.querySelectorAll('.stat-value').forEach(el=>{
+    const target=parseInt(el.getAttribute('data-target'));
+    const delay=parseInt(el.closest('.card').getAttribute('data-delay')||0);
+    setTimeout(()=> countUp(el,target), delay+100);
+  });
+
+  // Auto background change based on local time
+  const hour = new Date().getHours();
+  if(hour >= 18 || hour < 6) document.body.classList.add('night');
+
+  const ctx1=document.getElementById('energyChart').getContext('2d');
+  const ctx2=document.getElementById('visitorChart').getContext('2d');
+  new Chart(ctx1,{type:'line',data:{labels:['Jun','Jul','Aug','Sep','Oct','Nov'],datasets:[{data:[420,380,450,430,470,390],borderColor:'#0ea5e9',tension:.35,fill:false}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,0,0,0.05)'}}}}});
+  new Chart(ctx2,{type:'bar',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{data:[12,18,8,22,30,26,14],backgroundColor:'#0ea5e9'}]},options:{plugins:{legend:{display:false}}}});
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('darkToggle').onclick=()=> document.body.classList.toggle('night');
+  document.getElementById('collapseBtn').onclick=()=>{
+    sidebar.classList.toggle('collapsed');
+    document.querySelectorAll('.sidebar-text').forEach(el=> el.classList.toggle('d-none'));
+  };
+  document.getElementById('guestPassBtn').onclick=()=>alert('✅ Guest Code Generated!');
+  document.getElementById('resetWifiBtn').onclick=()=>alert('🌐 Network reset initiated.');
+  document.getElementById('maintenanceBtn').onclick=()=>alert('🛠️ Maintenance scheduled!');
+  document.getElementById('sendAnnouncement').onclick=()=>{
+    const msg=document.getElementById('announcementText').value.trim();
+    if(!msg)return alert('⚠️ Please type an announcement.');
+    alert('📢 Sent: '+msg);
+    document.getElementById('announcementText').value='';
+    bootstrap.Modal.getInstance(document.getElementById('announcementModal')).hide();
+  };
+});
+</script>
+</body>
+</html>

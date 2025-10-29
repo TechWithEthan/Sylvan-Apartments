@@ -1,0 +1,130 @@
+<!doctype html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sylvan Apartment Pitamber Mahim — Manager</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<link rel="stylesheet" href="index.css"></head>
+<body>
+
+  <script>
+    // 🔒 Redirect to login if not authenticated
+    if (localStorage.getItem('sylvan_logged_in') !== 'true') {
+      alert('Please log in first.');
+      window.location.href = 'login.html';
+    }
+
+    // 🚪 Logout function
+    function logout() {
+      localStorage.removeItem('sylvan_logged_in');
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Sidebar -->
+      <nav class="col-md-3 col-lg-2 sidebar d-flex flex-column">
+        <h2>🏢 Manager Panel</h2>
+        <a href="#" class="mb-1">📋 Dashboard</a>
+        <a href="Residents.html" class="mb-1">👥 Residents</a>
+        <a href="Payments.html" class="mb-1">💰 Payments</a>
+        <a href="#" class="mb-1">🛠️ Maintenance</a>
+        <a href="Settings.html" class="mb-1">⚙️ Settings</a>
+
+        <div class="mt-auto small-muted">
+          <div><strong>Building:</strong> <span id="buildingName">Sylvan Apartment Pitamber Mahim</span></div>
+          <div class="mt-2">Data is saved in this browser (localStorage).</div>
+        </div>
+      </nav>
+
+      <!-- Main -->
+      <main class="col-md-9 col-lg-10 content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h3 id="pageTitle" class="mb-0">Sylvan Apartment Pitamber Mahim — Manager</h3>
+            <div class="small-muted">Single building — 5 floors, 3 flats per floor (editable)</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#settingsModal">Edit Building</button>
+            <button id="exportCsvBtn" class="btn btn-sm btn-success">Export CSV</button>
+            <button id="clearAllBtn" class="btn btn-sm btn-danger">Clear All Data</button>
+            <button class="btn btn-sm btn-secondary" onclick="logout()">Logout</button>
+          </div>
+        </div>
+
+        <div class="mb-2 small-muted">Tip: click <strong>Edit</strong> on a row to add Owner and Members. Changes auto-save to your browser.</div>
+
+        <div class="table-wrapper">
+          <div id="floorsContainer"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Row Modal -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Flat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editForm" onsubmit="return false;">
+            <input type="hidden" id="editFlatNo">
+            <div class="mb-2">
+              <label class="form-label">Flat No</label>
+              <input type="text" id="editFlatNoDisplay" class="form-control" readonly>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Owner Name</label>
+              <input type="text" id="editOwner" class="form-control" placeholder="Owner full name (leave blank if none)">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Members (count)</label>
+              <input type="number" id="editMembers" class="form-control" placeholder="Number of members" min="0">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Notes (optional)</label>
+              <input type="text" id="editNotes" class="form-control" placeholder="e.g., tenant, family name, phone">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveRowBtn" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Building Name Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Building Name</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <label for="buildingInput" class="form-label">Building Name</label>
+          <input type="text" id="buildingInput" class="form-control" placeholder="Enter building name">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary btn-sm" id="saveBuildingBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS file -->
+  <script src="Add members.js"></script>
+</body>
+</html>

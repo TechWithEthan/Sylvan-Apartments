@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sylvan Apartments | Live Drawing Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"Poppins",sans-serif;
+      background:linear-gradient(180deg,#0a0f12,#08161a);
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    header{
+      text-align:center;
+      padding:3rem 1rem 2rem;
+      background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0b?auto=format&fit=crop&w=1600&q=80') center/cover;
+      background-blend-mode:multiply;
+    }
+
+    header h1{
+      font-size:2.5rem;
+      color:#00d8a4;
+    }
+
+    header p{
+      color:#a8b5b8;
+      font-weight:300;
+    }
+
+    main{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:1.5rem;
+      padding:3rem;
+      max-width:1300px;
+      margin:auto;
+    }
+
+    .card{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      background:#111;
+      box-shadow:0 10px 25px rgba(0,0,0,0.6);
+      transition:transform 0.4s ease, box-shadow 0.4s ease;
+      cursor:pointer;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(0,0,0,0.8)}
+
+    svg{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:0;
+      transition:opacity 1s ease;
+    }
+
+    .card.active img{opacity:1;}
+    .meta{
+      position:absolute;
+      left:1rem;
+      bottom:1rem;
+      background:rgba(0,0,0,0.55);
+      padding:.4rem .8rem;
+      border-radius:8px;
+      font-size:.9rem;
+    }
+
+    footer{
+      text-align:center;
+      color:#9ab8af;
+      padding:2rem;
+      border-top:1px solid rgba(255,255,255,0.08);
+      font-size:.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏙 Sylvan Apartments Gallery</h1>
+    <p>Watch each architectural concept being drawn live — then see the final building design.</p>
+  </header>
+
+  <main>
+    <!-- CARD 1 -->
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <path d="M20 180 L20 100 L80 60 L140 100 L140 180 Z" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M80 60 L80 20 L200 80 L200 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M140 100 L200 80" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M20 180 L200 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80" alt="Modern Building">
+      <div class="meta">Modern Facade</div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <path d="M30 180 L30 70 L100 40 L170 70 L170 180 Z" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M100 40 L100 20 L250 90 L250 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M170 70 L250 90" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M30 180 L250 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1400&q=80" alt="High Rise">
+      <div class="meta">Residential Tower</div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <path d="M50 180 L50 110 L130 80 L210 110 L210 180 Z" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M130 80 L130 40 L270 100 L270 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M210 110 L270 100" stroke="#00d8a4" stroke-width="2" fill="none"/>
+        <path d="M50 180 L270 180" stroke="#00d8a4" stroke-width="2" fill="none"/>
+      </svg>
+      <img src="https://images.unsplash.com/photo-1532323544230-7191fd51bc1b?auto=format&fit=crop&w=1400&q=80" alt="Lobby Design">
+      <div class="meta">Lobby & Interior</div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Sylvan Apartments — Live Drawing Building Gallery
+  </footer>
+
+  <script>
+    // Animate SVG stroke drawing
+    document.querySelectorAll(".card").forEach(card=>{
+      const paths = card.querySelectorAll("path");
+      paths.forEach(p=>{
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        p.style.transition = "stroke-dashoffset 2s ease";
+      });
+
+      // Observer to trigger animation
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            paths.forEach((p,i)=>{
+              setTimeout(()=>p.style.strokeDashoffset=0, i*400);
+            });
+            setTimeout(()=>card.classList.add("active"), 2500);
+            io.disconnect();
+          }
+        });
+      },{threshold:0.4});
+      io.observe(card);
+    });
+  </script>
+
+</body>
+</html>

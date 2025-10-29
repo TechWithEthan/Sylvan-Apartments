@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sylvan Apartments — Settings</title>
+  <meta name="description" content="Mobile-friendly settings dashboard for Sylvan Apartments" />
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#7c3aed;--accent-2:#06b6d4;--success:#10b981;--danger:#ef4444;--glass: rgba(255,255,255,0.04);
+      --radius:14px;--maxw:980px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071129 0%, #071828 100%);color:#e6eef8}
+    .wrap{max-width:900px;margin:20px auto;padding:18px}
+
+    header{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 18px rgba(12,18,32,0.7)}
+    h1{font-size:18px;margin:0}
+    p.lead{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:14px;box-shadow:0 6px 18px rgba(3,8,20,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0;font-size:14px}
+    .card p{margin:6px 0 8px;color:var(--muted);font-size:13px}
+
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed rgba(255,255,255,0.02)}
+    .row:first-of-type{border-top:0;padding-top:0}
+    .descr{font-size:13px;color:var(--muted)}
+
+    .toggle{width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,0.08);position:relative;cursor:pointer;flex-shrink:0}
+    .toggle .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:all .22s}
+    .toggle.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .toggle.on .knob{left:21px;background:white;box-shadow:0 4px 14px rgba(124,58,237,0.32)}
+
+    .input, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--card);color:inherit}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .small{font-size:12px;padding:8px 10px}
+
+    .section-title{display:flex;align-items:center;justify-content:space-between}
+
+    .list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .list-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:var(--glass)}
+    .avatar{width:44px;height:44px;border-radius:10px;flex-shrink:0;background:linear-gradient(180deg,#e6eef8 0%, rgba(255,255,255,0.6) 30%);color:#072033;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    .muted{color:var(--muted)}
+    footer.note{margin-top:14px;color:var(--muted);font-size:13px}
+
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px}
+
+    /* responsive */
+    @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:26px}}
+
+    /* modal */
+    .modal-back{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{width:100%;max-width:720px;background:linear-gradient(180deg,#071427,#091628);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04)}
+
+    /* tiny forms */
+    .row .info{font-size:13px}
+    pre{white-space:pre-wrap;word-break:break-word;background:#04111a;padding:12px;border-radius:8px;color:#b9e3ff}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="logo" aria-hidden>SA</div>
+      <div>
+        <h1>Sylvan Apartments — Settings</h1>
+        <p class="lead">Control building wifi, guest access, lighting, and resident features — mobile-first.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Network -->
+      <section class="card" aria-labelledby="network">
+        <div class="section-title">
+          <h2 id="network">Network & Wi‑Fi</h2>
+          <div class="pill">Network settings</div>
+        </div>
+        <p>Manage main & guest Wi‑Fi, captive portal and session limits.</p>
+
+        <div class="list">
+          <div class="list-item">
+            <div style="flex:1">
+              <label>Main SSID</label>
+              <input id="ssid" class="input" value="Sylvan-Main" />
+            </div>
+            <div style="width:160px;text-align:right">
+              <label class="muted">Visibility</label>
+              <div class="toggle on" id="mainVis" role="switch" aria-checked="true"><div class="knob"></div></div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div style="flex:1">
+              <label>Guest SSID</label>
+              <input id="guestSsid" class="input" value="Sylvan-Guest" />
+              <small class="muted">Keep guests on separate VLAN for privacy.</small>
+            </div>
+            <div style="width:120px;text-align:right">
+              <label class="muted">Enabled</label>
+              <div class="toggle on" id="guestToggle" role="switch" aria-checked="true"><div class="knob"></div></div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div style="flex:1">
+              <label>Guest Login Mode</label>
+              <select id="guestMode" class="input">
+                <option value="open">Open (no auth)</option>
+                <option value="captive" selected>Captive portal (custom)</option>
+                <option value="password">Password (shared)</option>
+              </select>
+            </div>
+
+            <div style="width:140px;text-align:right">
+              <label class="muted">Portal</label>
+              <button class="btn small" id="editPortal">Edit</button>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div style="flex:1">
+              <label>Guest session rules</label>
+              <div class="muted">Jan–Nov: 1–2 hours. December: unlimited.</div>
+            </div>
+            <div style="width:140px;text-align:right">
+              <label class="muted">Adjust</label>
+              <button class="btn ghost small" id="customRules">Custom</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Community -->
+      <section class="card" aria-labelledby="community">
+        <div class="section-title">
+          <h2 id="community">Community</h2>
+          <div class="pill">Residents & notices</div>
+        </div>
+        <p>Quick controls for notices, directory, and common-area scheduling.</p>
+
+        <div class="row">
+          <div>
+            <div class="descr">Push notifications</div>
+            <div class="muted">Send building-wide alerts (emergency, notices).</div>
+          </div>
+          <div>
+            <div class="toggle on" id="pushToggle"><div class="knob"></div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <label>Resident directory (sample)</label>
+          <div class="list">
+            <div class="list-item"><div class="avatar">ET</div><div style="flex:1"><strong>Ethan D</strong><div class="muted">Apt 12B • Owner</div></div><div><button class="btn small ghost" onclick="messageResident('Ethan D')">Message</button></div></div>
+            <div class="list-item"><div class="avatar">AG</div><div style="flex:1"><strong>Asha G</strong><div class="muted">Apt 7A • Renter</div></div><div><button class="btn small ghost" onclick="messageResident('Asha G')">Message</button></div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="newNotice">Create Notice</button>
+          <button class="btn ghost" id="viewSchedule">View Common Areas</button>
+        </div>
+      </section>
+
+      <!-- Smart Home / Lighting -->
+      <section class="card" aria-labelledby="lighting">
+        <div class="section-title"><h2 id="lighting">Building Lighting</h2><div class="pill">Smart controls</div></div>
+        <p>Control foyer and garden lighting schedules and scenes.</p>
+
+        <div class="row">
+          <div>
+            <div class="descr">Garden lights — schedule</div>
+            <div class="muted">Sunset → 23:00 (auto) or manual</div>
+          </div>
+          <div><div class="toggle on" id="gardenToggle"><div class="knob"></div></div></div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="descr">Foyer brightness</div>
+            <div class="muted">Current: <span id="foyerVal">75%</span></div>
+          </div>
+          <div style="width:48%">
+            <input id="foyerSlider" type="range" min="0" max="100" value="75" style="width:100%" />
+          </div>
+        </div>
+
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn small" id="sceneParty">Party</button>
+          <button class="btn small ghost" id="sceneCalm">Calm</button>
+          <button class="btn small ghost" id="sceneAuto">Auto</button>
+        </div>
+      </section>
+
+      <!-- Security & Access Control -->
+      <section class="card" aria-labelledby="security">
+        <div class="section-title"><h2 id="security">Security & Access</h2><div class="pill">CCTV & access</div></div>
+        <p>Visitor passes, camera recording policy and access logs.</p>
+
+        <div class="row"><div><div class="descr">CCTV recording</div><div class="muted">Retention: 30 days</div></div><div><div class="toggle" id="cctvToggle"><div class="knob"></div></div></div></div>
+
+        <div class="row"><div><div class="descr">Enable visitor QR passes</div><div class="muted">Generate temporary QR for guests</div></div><div><div class="toggle on" id="qrToggle"><div class="knob"></div></div></div></div>
+
+        <div style="margin-top:10px"><label>Access log (last 24h)</label>
+          <pre id="accessLog">12:03 - Gate opened - Resident 7A
+13:22 - Visitor pass activated - Apt 12B
+18:40 - Package delivered - Lobby</pre>
+        </div>
+      </section>
+
+      <!-- Appearance & Account -->
+      <section class="card" aria-labelledby="appearance">
+        <div class="section-title"><h2 id="appearance">Appearance & Account</h2><div class="pill">Personalize</div></div>
+        <p>Theme, language and account export.</p>
+
+        <div class="row"><div><div class="descr">Theme</div><div class="muted">System / Light / Dark</div></div>
+          <div style="width:160px"><select id="theme" class="input"><option>System</option><option>Light</option><option selected>Dark</option></select></div></div>
+
+        <div class="row"><div><div class="descr">Language</div><div class="muted">English (India)</div></div>
+          <div style="width:160px"><select id="lang" class="input"><option>English (India)</option><option>हिन्दी</option><option>मराठी</option></select></div></div>
+
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" id="exportBtn">Export settings (JSON)</button>
+          <button class="btn ghost" id="resetBtn">Reset to defaults</button>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="note">Tip: Click <strong>Edit</strong> to open the captive portal editor. Use <strong>Export</strong> to save or send settings to the building manager.</footer>
+  </div>
+
+  <!-- Modal for portal editing -->
+  <div class="modal-back" id="modalBack" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Edit Captive Portal</h3>
+      <p class="muted">This editor holds a lightweight HTML/CSS/JS template you can host on GitHub/Netlify.</p>
+      <label>Portal HTML</label>
+      <textarea id="portalHtml" rows="10" class="input">&lt;!-- Minimal captive portal placeholder --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sylvan Guest Login&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:24px;font-family:sans-serif&quot;&gt;&lt;h1&gt;Welcome to Sylvan Guest Wi-Fi&lt;/h1&gt;&lt;p&gt;Enter your name to continue&lt;/p&gt;&lt;form&gt;&lt;input name=&quot;name&quot; placeholder=&quot;Your name&quot;&gt;&lt;button&gt;Connect&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
+
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+        <button class="btn" id="savePortal">Save</button>
+        <button class="btn ghost" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    const $ = (id)=>document.getElementById(id);
+    function toggleEl(el){el.classList.toggle('on'); const isOn = el.classList.contains('on'); el.setAttribute('aria-checked', String(isOn));}
+
+    // wire toggles
+    ['mainVis','guestToggle','pushToggle','gardenToggle','cctvToggle','qrToggle'].forEach(id=>{
+      const el=$(id); if(!el) return; el.addEventListener('click',()=>{toggleEl(el)});
+    });
+
+    // foyer slider
+    $('foyerSlider').addEventListener('input', e=>{$('foyerVal').textContent = e.target.value + '%';});
+
+    // sample resident message
+    function messageResident(name){alert('Message composer opened for '+name)}
+    window.messageResident = messageResident;
+
+    // open modal
+    $('editPortal').addEventListener('click', ()=>{ $('modalBack').style.display='flex'; $('modalBack').setAttribute('aria-hidden','false'); $('portalHtml').focus(); });
+    $('closeModal').addEventListener('click', ()=>{ $('modalBack').style.display='none'; $('modalBack').setAttribute('aria-hidden','true'); });
+    $('savePortal').addEventListener('click', ()=>{ alert('Portal template saved locally (simulated). Use Export to download settings.'); $('modalBack').style.display='none'; });
+
+    // custom rules button (simple demonstration)
+    $('customRules').addEventListener('click', ()=>{
+      const r = prompt('Set guest session limit in minutes (enter 0 for unlimited):','120');
+      if(r!==null) alert('Guest session limit set to '+r+' minutes (simulated).');
+    });
+
+    // export settings -> downloads JSON file
+    $('exportBtn').addEventListener('click', ()=>{
+      const settings = collectSettings();
+      const blob = new Blob([JSON.stringify(settings, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'sylvan-settings.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // reset
+    $('resetBtn').addEventListener('click', ()=>{
+      if(!confirm('Reset all settings to defaults?')) return;
+      // restore defaults (mirrored from initial values)
+      $('ssid').value='Sylvan-Main'; $('guestSsid').value='Sylvan-Guest'; $('guestMode').value='captive';
+      ['mainVis','guestToggle','pushToggle','gardenToggle','qrToggle'].forEach(id=>{const el=$(id); el.classList.add('on'); el.setAttribute('aria-checked','true')});
+      $('cctvToggle').classList.remove('on');
+      $('foyerSlider').value=75; $('foyerVal').textContent='75%';
+      alert('Defaults restored.');
+    });
+
+    // export collector
+    function collectSettings(){
+      return {
+        meta:{name:'Sylvan Apartments', exportedAt:(new Date()).toISOString()},
+        network:{ mainSSID:$('ssid').value, mainVisible: $('mainVis').classList.contains('on'), guest:{ssid:$('guestSsid').value, enabled:$('guestToggle').classList.contains('on'), mode:$('guestMode').value}},
+        community:{pushEnabled:$('pushToggle').classList.contains('on')},
+        lighting:{garden:$('gardenToggle').classList.contains('on'), foyerBrightness: Number($('foyerSlider').value)},
+        security:{cctvRecording:$('cctvToggle').classList.contains('on'), qrVisitor:$('qrToggle').classList.contains('on')},
+        appearance:{theme:$('theme').value, lang:$('lang').value}
+      }
+    }
+
+    // small keyboard accessibility for toggles
+    document.querySelectorAll('.toggle').forEach(t=>{
+      t.tabIndex=0; t.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); toggleEl(t);} });
+    });
+
+    // scene buttons (simulated)
+    $('sceneParty').addEventListener('click', ()=>{ $('foyerSlider').value=100; $('foyerVal').textContent='100%'; alert('Party scene set — foyer full brightness.'); });
+    $('sceneCalm').addEventListener('click', ()=>{ $('foyerSlider').value=40; $('foyerVal').textContent='40%'; alert('Calm scene set — dimmed.'); });
+    $('sceneAuto').addEventListener('click', ()=>{ alert('Auto scene enabled — lighting follows sunset schedule (simulated).'); });
+
+    // view schedule
+    $('viewSchedule').addEventListener('click', ()=>{ alert('Opening common-area schedule (simulated).'); });
+
+    // sample small feature: live validation on SSID
+    $('ssid').addEventListener('input', ()=>{ if($('ssid').value.length>32) { $('ssid').style.borderColor='var(--danger)'; } else { $('ssid').style.borderColor=''; } });
+
+    // on load, ensure modal is hidden
+    document.addEventListener('DOMContentLoaded', ()=>{ $('modalBack').style.display='none'; });
+
+  </script>
+</body>
+</html>\
